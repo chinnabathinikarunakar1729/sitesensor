@@ -332,10 +332,7 @@
 
 <div class="clients">
   <div class="wrap"><span class="kicker">Trusted on projects for</span></div>
-  <!-- Client logos. Use only official logo files the client has approved for this use:
-       save them as img/clients/<slug>.svg (or .png) and they replace the name tiles automatically. -->
-  <div class="marquee" aria-label="Clients"><ul class="row"><li class="logo" data-logo="enoc"><span>ENOC</span></li><li class="logo" data-logo="emaar"><span>Emaar</span></li><li class="logo" data-logo="eastern-international"><span>Eastern International</span></li><li class="logo" aria-hidden="true" data-logo="enoc"><span>ENOC</span></li><li class="logo" aria-hidden="true" data-logo="emaar"><span>Emaar</span></li><li class="logo" aria-hidden="true" data-logo="eastern-international"><span>Eastern International</span></li><li class="logo" aria-hidden="true" data-logo="enoc"><span>ENOC</span></li><li class="logo" aria-hidden="true" data-logo="emaar"><span>Emaar</span></li><li class="logo" aria-hidden="true" data-logo="eastern-international"><span>Eastern International</span></li><li class="logo" aria-hidden="true" data-logo="enoc"><span>ENOC</span></li><li class="logo" aria-hidden="true" data-logo="emaar"><span>Emaar</span></li><li class="logo" aria-hidden="true" data-logo="eastern-international"><span>Eastern International</span></li></ul></div>
-  <div class="wrap"><p class="draft"><span class="ph">Draft: confirm we may name these clients, and get approved logo files. [more clients]</span></p></div>
+  <div class="marquee" aria-label="Clients"><ul class="row"><li class="logo"><img src="img/clients/enoc.svg" alt="ENOC" loading="lazy"></li><li class="logo"><img src="img/clients/emaar.svg" alt="Emaar" loading="lazy"></li><li class="logo"><img src="img/clients/eastern-international.png" alt="Eastern International" loading="lazy"></li><li class="logo"><img src="img/clients/sobha.svg" alt="Sobha Realty" loading="lazy"></li><li class="logo"><img src="img/clients/damac.png" alt="DAMAC" loading="lazy"></li><li class="logo" aria-hidden="true"><img src="img/clients/enoc.svg" alt="" loading="lazy"></li><li class="logo" aria-hidden="true"><img src="img/clients/emaar.svg" alt="" loading="lazy"></li><li class="logo" aria-hidden="true"><img src="img/clients/eastern-international.png" alt="" loading="lazy"></li><li class="logo" aria-hidden="true"><img src="img/clients/sobha.svg" alt="" loading="lazy"></li><li class="logo" aria-hidden="true"><img src="img/clients/damac.png" alt="" loading="lazy"></li><li class="logo" aria-hidden="true"><img src="img/clients/enoc.svg" alt="" loading="lazy"></li><li class="logo" aria-hidden="true"><img src="img/clients/emaar.svg" alt="" loading="lazy"></li><li class="logo" aria-hidden="true"><img src="img/clients/eastern-international.png" alt="" loading="lazy"></li><li class="logo" aria-hidden="true"><img src="img/clients/sobha.svg" alt="" loading="lazy"></li><li class="logo" aria-hidden="true"><img src="img/clients/damac.png" alt="" loading="lazy"></li><li class="logo" aria-hidden="true"><img src="img/clients/enoc.svg" alt="" loading="lazy"></li><li class="logo" aria-hidden="true"><img src="img/clients/emaar.svg" alt="" loading="lazy"></li><li class="logo" aria-hidden="true"><img src="img/clients/eastern-international.png" alt="" loading="lazy"></li><li class="logo" aria-hidden="true"><img src="img/clients/sobha.svg" alt="" loading="lazy"></li><li class="logo" aria-hidden="true"><img src="img/clients/damac.png" alt="" loading="lazy"></li></ul></div>
 </div>
 <hr>
 
@@ -518,16 +515,6 @@
     } else run();
   });
 
-  // Swap name tiles for official logo files when they exist in img/clients/
-  document.querySelectorAll('.logo[data-logo]').forEach(function(li){
-    var slug = li.dataset.logo, name = li.textContent, exts = ['svg','png'];
-    (function tryNext(){
-      var ext = exts.shift(); if (!ext) return;
-      var img = new Image(); img.alt = li.hasAttribute('aria-hidden') ? '' : name;
-      img.onload = function(){ li.replaceChildren(img); }; img.onerror = tryNext;
-      img.src = 'img/clients/' + slug + '.' + ext;
-    })();
-  });
 })();
 </script>
 </body>
