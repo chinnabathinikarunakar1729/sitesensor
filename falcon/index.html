@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<script>document.documentElement.classList.add("js")</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -48,7 +49,7 @@
   .btn.ghost{background:transparent; color:var(--accent);}
   .btn:focus-visible, nav a:focus-visible{outline:3px solid var(--fg); outline-offset:3px;}
   @media (max-width:820px){ nav a:not(.btn){display:none;} }
-  @media (max-width:420px){ .brand span{display:none;} nav .btn{padding:10px 14px; font-size:.92rem;} }
+  @media (max-width:420px){ .brand span{display:none;} nav .btn{padding:10px 14px; font-size:.92rem; white-space:nowrap;} }
 
   /* Hero */
   .hero{display:grid; grid-template-columns:1.05fr 1fr; gap:48px; align-items:center; padding:56px 0 72px;}
@@ -70,6 +71,7 @@
   .creds{display:grid; grid-template-columns:repeat(4, 1fr); gap:24px; padding:28px 22px;}
   .creds div b{display:block; font-family:var(--f-display); font-weight:400; font-size:clamp(1.4rem, 3vw, 1.9rem); line-height:1.1;}
   .creds div span{font-size:.92rem; color:var(--muted);}
+  .creds div b .count{font-size:inherit; color:inherit; font-variant-numeric:tabular-nums;}
   @media (max-width:760px){ .creds{grid-template-columns:1fr 1fr;} }
 
   /* Services */
@@ -83,7 +85,7 @@
 
   /* Process */
   .steps{list-style:none; padding:0; margin:0; counter-reset:s; display:grid; grid-template-columns:repeat(5, 1fr); gap:20px;}
-  .steps li{counter-increment:s; border-top:2px solid var(--accent); padding-top:14px;}
+  .steps li{counter-increment:s; padding-top:0;}
   .steps li::before{content:"0" counter(s); display:block; font-family:var(--f-display); color:var(--accent); margin-bottom:6px;}
   .steps h3{font-size:1.2rem; margin-bottom:6px;}
   .steps p{color:var(--muted); font-size:.98rem; margin:0;}
@@ -130,12 +132,6 @@
   @media (max-width:820px){ .contact{grid-template-columns:1fr; gap:28px;} }
   @media (max-width:480px){ .details div{flex-direction:column; gap:2px;} .details dd{text-align:left;} }
 
-  /* Clients */
-  .clients{padding:30px 22px;}
-  .clients ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:10px 44px; align-items:baseline;}
-  .clients li{font-family:var(--f-display); font-size:clamp(1.5rem, 3.4vw, 2.1rem); letter-spacing:-0.01em;}
-  .clients li.ph{font-family:var(--f-body); font-size:1rem;}
-  .clients .draft{margin:14px 0 0; font-size:.85rem;}
 
   /* Procurement documents */
   .docs{display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:var(--border); border:1px solid var(--border);}
@@ -145,11 +141,95 @@
   @media (max-width:480px){ .docs{grid-template-columns:1fr;} }
 
   footer{padding:28px 0 44px; font-size:.85rem; color:var(--muted); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;}
+
+  /* ===== Motion ===== */
+  .topbar{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid transparent; transition:border-color .3s, box-shadow .3s;}
+  .topbar.scrolled{border-bottom-color:var(--border); box-shadow:0 6px 24px -18px rgba(0,0,0,.45);}
+  .topbar header.top{transition:padding .3s;}
+  .topbar.scrolled header.top{padding:10px 0;}
+  .scrollbar{position:absolute; left:0; bottom:-1px; height:2px; width:100%; background:var(--accent); transform-origin:0 50%; transform:scaleX(var(--p,0));}
+  .btn{transition:transform .2s, box-shadow .2s, background .2s;}
+  .btn:hover{transform:translateY(-2px); box-shadow:0 10px 22px -12px var(--accent);}
+  .btn.ghost:hover{background:color-mix(in srgb, var(--accent) 8%, transparent);}
+
+  /* hero entrance */
+  .js .hero-copy > *{opacity:0; transform:translateY(18px); animation:up .8s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:calc(var(--i,0) * 110ms + 100ms);}
+  @keyframes up{to{opacity:1; transform:none;}}
+  .hero h1 em{background:linear-gradient(90deg, var(--accent), var(--accent)) no-repeat 0 92%/0% 3px; animation:ink 1s .9s cubic-bezier(.2,.7,.2,1) forwards;}
+  @keyframes ink{to{background-size:100% 3px;}}
+
+  /* hero roof: layers build up, rain falls and stops at the membrane line */
+  .js .ly{opacity:0; transform:translateX(-24px); animation:lay .7s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:calc(var(--d) * 160ms + 300ms);}
+  @keyframes lay{to{opacity:1; transform:none;}}
+  .js .lbl{opacity:0; animation:fade .5s forwards; animation-delay:calc(var(--d) * 160ms + 650ms);}
+  @keyframes fade{to{opacity:1;}}
+  .drop{animation:fall 2.4s cubic-bezier(.55,0,1,.45) infinite; animation-delay:var(--t);}
+  @keyframes fall{0%{transform:translateY(-14px); opacity:0;} 12%{opacity:.9;} 72%{transform:translateY(48px); opacity:.9;} 76%,100%{transform:translateY(48px); opacity:0;}}
+  .splash{transform-box:fill-box; transform-origin:center; opacity:0; animation:splash 2.4s ease-out infinite; animation-delay:var(--t);}
+  @keyframes splash{0%,71%{opacity:0; transform:scale(.2);} 74%{opacity:.8;} 92%,100%{opacity:0; transform:scale(1.6);}}
+  .sheen{animation:sheen 3.2s ease-in-out infinite 2s;}
+  @keyframes sheen{0%{transform:translateX(-80px);} 60%,100%{transform:translateX(360px);}}
+
+  /* services ticker */
+  .ticker{overflow:hidden; border-bottom:1px solid var(--border); background:var(--fg); color:var(--bg); --gap:44px;}
+  .ticker .row{display:flex; width:max-content; gap:var(--gap); padding:14px 0; animation:tick 38s linear infinite;}
+  .ticker:hover .row{animation-play-state:paused;}
+  .ticker span{font-family:var(--f-display); font-size:1.15rem; white-space:nowrap; display:flex; align-items:center; gap:var(--gap);}
+  .ticker span::after{content:""; width:7px; height:7px; background:var(--accent); transform:rotate(45deg);}
+  @keyframes tick{to{transform:translateX(calc(-50% - var(--gap) / 2));}}
+
+  /* scroll reveal */
+  .js .rv{opacity:0; transform:translateY(26px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay:calc(var(--i,0) * 70ms);}
+  .js .rv.in{opacity:1; transform:none;}
+
+  /* service cards */
+  .card{position:relative; transition:background .3s, transform .3s;}
+  .card::after{content:""; position:absolute; left:0; bottom:0; height:3px; width:100%; background:var(--accent); transform:scaleX(0); transform-origin:0 50%; transition:transform .4s cubic-bezier(.2,.7,.2,1);}
+  .card:hover{background:var(--bg);}
+  .card:hover::after{transform:scaleX(1);}
+  .card .n{display:inline-block; transition:transform .3s;}
+  .card:hover .n{transform:translateX(6px);}
+
+  /* process line draws across */
+  .steps li{border-top:0; position:relative;}
+  .steps li::after{content:""; position:absolute; left:0; top:0; height:2px; width:100%; background:var(--accent); transform:scaleX(0); transform-origin:0 50%; transition:transform .8s cubic-bezier(.2,.7,.2,1); transition-delay:calc(var(--i,0) * 220ms + 150ms);}
+  .steps li::before{margin-top:14px;}
+  .steps li.in::after, html:not(.js) .steps li::after{transform:scaleX(1);}
+
+  /* floating WhatsApp */
+  .wa{position:fixed; right:18px; bottom:18px; z-index:30; display:flex; align-items:center; gap:8px; background:#1F9D55; color:#fff; text-decoration:none; padding:12px 18px 12px 14px; border-radius:40px; font-size:1rem; box-shadow:0 10px 30px -10px rgba(0,0,0,.5); transform:translateY(120px); transition:transform .5s cubic-bezier(.2,.7,.2,1);}
+  .wa.show{transform:none;}
+  .wa::before{content:""; position:absolute; inset:0; border-radius:inherit; border:2px solid #1F9D55; animation:ring 2.4s ease-out infinite;}
+  @keyframes ring{0%{opacity:.8; transform:scale(1);} 100%{opacity:0; transform:scale(1.35);}}
+  .wa svg{width:22px; height:22px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important; transition:none !important;}
+    .js .rv, .js .ly, .js .lbl, .js .hero-copy > *{opacity:1 !important; transform:none !important;}
+    .drop,.splash,.sheen{display:none;}
+    .steps li::after{transform:scaleX(1);}
+    .hero h1 em{background-size:100% 3px;}
+    .ticker .row{flex-wrap:wrap; width:auto; padding:14px 22px;}
+    .ticker .dup{display:none;}
+  }
+
+  /* client logo marquee */
+  .clients{padding:30px 0;}
+  .marquee{overflow:hidden; -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);}
+  .marquee .row{list-style:none; margin:0; padding:6px 0; display:flex; gap:20px; width:max-content; animation:tick 28s linear infinite reverse;}
+  .marquee:hover .row{animation-play-state:paused;}
+  .logo{flex:none; width:230px; height:96px; display:grid; place-items:center; background:var(--surface); border:1px solid var(--border); padding:16px 22px; transition:transform .3s, border-color .3s, box-shadow .3s;}
+  .logo span{font-family:var(--f-display); font-size:1.5rem; letter-spacing:-0.01em; text-align:center; line-height:1.1; color:var(--muted); transition:color .3s;}
+  .logo img{max-width:100%; max-height:58px; filter:grayscale(1); opacity:.75; transition:filter .3s, opacity .3s;}
+  .logo:hover{transform:translateY(-4px); border-color:var(--accent); box-shadow:0 14px 30px -20px rgba(0,0,0,.5);}
+  .logo:hover span{color:var(--fg);} .logo:hover img{filter:none; opacity:1;}
+  .clients .draft{margin:16px 0 0; font-size:.85rem;}
+  @media (prefers-reduced-motion: reduce){ .marquee .row{flex-wrap:wrap; width:auto; padding:6px 22px;} .marquee li[aria-hidden]{display:none;} .marquee{-webkit-mask-image:none; mask-image:none;} }
 </style>
 </head>
 <body>
 
-<div class="wrap">
+<div class="topbar" id="topbar"><div class="wrap">
   <header class="top">
     <!-- Logo cropped from a photo of the business card. Replace with the original logo file (SVG or PNG) from the owner. -->
     <a class="brand" href="#top" id="top"><img src="img/falcon-logo.jpg" alt="Falcon logo"><span class="name"><b>Falcon Garden</b><span>Insulation Cont. Est.</span></span></a>
@@ -161,15 +241,17 @@
       <a href="#contact" class="btn">Request a site visit</a>
     </nav>
   </header>
-  <hr>
+</div><div class="scrollbar" id="progress" aria-hidden="true"></div></div>
+
+<div class="wrap">
 
   <div class="hero">
-    <div>
-      <span class="kicker">Waterproofing &amp; roofing contractor · Since 2007 · 19+ years</span>
-      <h1>Keeping water <em>where it belongs.</em></h1>
-      <p class="ar" lang="ar" dir="rtl">مؤسسة صقر البستان لمقاولات العزل</p>
-      <p class="lede">Specialists in waterproofing, foam concrete and complete combo roofing systems, for major developers, energy companies and main contractors across the UAE.</p>
-      <div class="cta-row">
+    <div class="hero-copy">
+      <span style="--i:0" class="kicker">Waterproofing &amp; roofing contractor · Since 2007 · 19+ years</span>
+      <h1 style="--i:1">Keeping water <em>where it belongs.</em></h1>
+      <p style="--i:2" class="ar" lang="ar" dir="rtl">مؤسسة صقر البستان لمقاولات العزل</p>
+      <p style="--i:3" class="lede">Specialists in waterproofing, foam concrete and complete combo roofing systems, for major developers, energy companies and main contractors across the UAE.</p>
+      <div style="--i:4" class="cta-row">
         <a class="btn" href="#contact">Request a site visit</a>
         <a class="btn ghost" href="#services">Our services</a>
       </div>
@@ -177,70 +259,81 @@
     <figure class="layers" style="margin:0">
       <!-- Typical combo roof build-up. Ask the owner to confirm the layer order he normally uses. -->
       <svg viewBox="0 0 520 300" role="img" aria-label="Cross-section of a combo roof: roof tiles, protection layer, insulation board, waterproofing membrane, foam concrete laid to falls, and the concrete slab.">
-        <g fill="var(--accent-2)" opacity=".85">
-          <path d="M110 26 q8 12 0 18 q-8 -6 0 -18z"/>
-          <path d="M165 10 q8 12 0 18 q-8 -6 0 -18z"/>
-          <path d="M225 30 q8 12 0 18 q-8 -6 0 -18z"/>
-        </g>
+        <defs>
+          <linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <clipPath id="memclip"><rect x="46" y="124" width="306" height="9"/><rect x="46" y="60" width="6" height="73"/></clipPath>
+        </defs>
         <!-- parapet -->
         <rect x="20" y="30" width="26" height="240" fill="var(--border)"/>
-        <!-- membrane upturn -->
-        <rect x="46" y="60" width="6" height="128" fill="var(--accent)"/>
         <g stroke="var(--bg)" stroke-width="1">
-          <!-- tiles -->
-          <rect x="52" y="66" width="300" height="20" fill="var(--surface)" stroke="var(--muted)"/>
-          <!-- protection / geotextile -->
-          <rect x="52" y="86" width="300" height="8" fill="var(--border)"/>
-          <!-- insulation board -->
-          <rect x="52" y="94" width="300" height="30" fill="color-mix(in srgb, #F2D06B 55%, var(--surface))"/>
-          <!-- membrane -->
-          <rect x="46" y="124" width="306" height="9" fill="var(--accent)"/>
-          <!-- foam concrete to falls -->
-          <path d="M46 133 H352 V160 L46 182 Z" fill="color-mix(in srgb, var(--muted) 25%, var(--surface))"/>
           <!-- slab -->
-          <path d="M46 182 L352 160 V270 H46 Z" fill="color-mix(in srgb, var(--muted) 55%, var(--surface))"/>
+          <path class="ly" style="--d:0" d="M46 182 L352 160 V270 H46 Z" fill="color-mix(in srgb, var(--muted) 55%, var(--surface))"/>
+          <!-- foam concrete to falls -->
+          <g class="ly" style="--d:1">
+            <path d="M46 133 H352 V160 L46 182 Z" fill="color-mix(in srgb, var(--muted) 25%, var(--surface))"/>
+            <g fill="var(--muted)" opacity=".45" stroke="none"><circle cx="110" cy="150" r="2.5"/><circle cx="160" cy="145" r="2"/><circle cx="215" cy="152" r="2.5"/><circle cx="270" cy="143" r="2"/><circle cx="315" cy="148" r="2.5"/><circle cx="80" cy="165" r="2"/></g>
+          </g>
+          <!-- membrane, with its upturn against the parapet -->
+          <g class="ly" style="--d:2">
+            <rect x="46" y="124" width="306" height="9" fill="var(--accent)"/>
+            <rect x="46" y="60" width="6" height="73" fill="var(--accent)" stroke="none"/>
+            <g clip-path="url(#memclip)" stroke="none"><rect class="sheen" x="0" y="56" width="70" height="80" fill="url(#shine)"/></g>
+          </g>
+          <!-- insulation board -->
+          <rect class="ly" style="--d:3" x="52" y="94" width="300" height="30" fill="color-mix(in srgb, #F2D06B 55%, var(--surface))"/>
+          <!-- protection / geotextile -->
+          <rect class="ly" style="--d:4" x="52" y="86" width="300" height="8" fill="var(--border)"/>
+          <!-- tiles -->
+          <g class="ly" style="--d:5">
+            <rect x="52" y="66" width="300" height="20" fill="var(--surface)" stroke="var(--muted)"/>
+            <g stroke="var(--muted)"><line x1="127" y1="66" x2="127" y2="86"/><line x1="202" y1="66" x2="202" y2="86"/><line x1="277" y1="66" x2="277" y2="86"/></g>
+          </g>
         </g>
-        <g fill="var(--muted)" opacity=".45">
-          <circle cx="110" cy="150" r="2.5"/><circle cx="160" cy="145" r="2"/><circle cx="215" cy="152" r="2.5"/><circle cx="270" cy="143" r="2"/><circle cx="315" cy="148" r="2.5"/><circle cx="80" cy="165" r="2"/>
+        <!-- rain: falls onto the roof and stops there -->
+        <g fill="var(--accent-2)" opacity=".85">
+          <g transform="translate(110 0)"><path class="drop" style="--t:0s" d="M0 0 q8 12 0 18 q-8 -6 0 -18z"/></g>
+          <g transform="translate(165 0)"><path class="drop" style="--t:.8s" d="M0 0 q8 12 0 18 q-8 -6 0 -18z"/></g>
+          <g transform="translate(225 0)"><path class="drop" style="--t:1.5s" d="M0 0 q8 12 0 18 q-8 -6 0 -18z"/></g>
+          <g transform="translate(300 0)"><path class="drop" style="--t:.4s" d="M0 0 q8 12 0 18 q-8 -6 0 -18z"/></g>
         </g>
-        <g stroke="var(--muted)" stroke-width="1">
-          <line x1="127" y1="66" x2="127" y2="86"/><line x1="202" y1="66" x2="202" y2="86"/><line x1="277" y1="66" x2="277" y2="86"/>
+        <g fill="none" stroke="var(--accent-2)" stroke-width="1.5">
+          <ellipse class="splash" style="--t:0s" cx="110" cy="65" rx="9" ry="2.5"/>
+          <ellipse class="splash" style="--t:.8s" cx="165" cy="65" rx="9" ry="2.5"/>
+          <ellipse class="splash" style="--t:1.5s" cx="225" cy="65" rx="9" ry="2.5"/>
+          <ellipse class="splash" style="--t:.4s" cx="300" cy="65" rx="9" ry="2.5"/>
         </g>
         <g font-family="Newsreader, Georgia, serif" font-size="15" fill="var(--fg)">
-          <line x1="352" y1="76" x2="372" y2="76" stroke="var(--muted)"/><text x="378" y="81">Roof tiles</text>
-          <line x1="352" y1="90" x2="372" y2="99" stroke="var(--muted)"/><text x="378" y="104">Protection layer</text>
-          <line x1="352" y1="109" x2="372" y2="122" stroke="var(--muted)"/><text x="378" y="127">Insulation board</text>
+          <g class="lbl" style="--d:5">
+          <line x1="352" y1="76" x2="372" y2="76" stroke="var(--muted)"/><text x="378" y="81">Roof tiles</text></g><g class="lbl" style="--d:4">
+          <line x1="352" y1="90" x2="372" y2="99" stroke="var(--muted)"/><text x="378" y="104">Protection layer</text></g><g class="lbl" style="--d:3">
+          <line x1="352" y1="109" x2="372" y2="122" stroke="var(--muted)"/><text x="378" y="127">Insulation board</text></g><g class="lbl" style="--d:2">
           <line x1="352" y1="128" x2="372" y2="146" stroke="var(--accent)"/><text x="378" y="151" fill="var(--accent)" font-weight="600">Waterproofing</text>
-          <text x="378" y="168" fill="var(--accent)" font-weight="600">membrane</text>
+          <text x="378" y="168" fill="var(--accent)" font-weight="600">membrane</text></g><g class="lbl" style="--d:1">
           <line x1="352" y1="150" x2="372" y2="192" stroke="var(--muted)"/><text x="378" y="197">Foam concrete</text>
-          <text x="378" y="214">to falls</text>
-          <line x1="352" y1="236" x2="372" y2="240" stroke="var(--muted)"/><text x="378" y="245">Concrete slab</text>
+          <text x="378" y="214">to falls</text></g><g class="lbl" style="--d:0">
+          <line x1="352" y1="236" x2="372" y2="240" stroke="var(--muted)"/><text x="378" y="245">Concrete slab</text></g>
         </g>
       </svg>
       <figcaption>A typical combo roof: one contractor for the slope, the waterproofing, the insulation and the finish. Exact layers follow the project specification.</figcaption>
     </figure>
   </div>
 </div>
-<hr>
+<div class="ticker" aria-label="Services"><div class="row"><span>Waterproofing</span><span>Combo roofing</span><span>Foam concrete</span><span>PVC &amp; EPDM membranes</span><span>HDPE liners</span><span>Injections</span><span>Metal roof waterproofing</span><span>Roof &amp; wall cladding</span><span>Standing seam roofs</span><span class="dup" aria-hidden="true">Waterproofing</span><span class="dup" aria-hidden="true">Combo roofing</span><span class="dup" aria-hidden="true">Foam concrete</span><span class="dup" aria-hidden="true">PVC &amp; EPDM membranes</span><span class="dup" aria-hidden="true">HDPE liners</span><span class="dup" aria-hidden="true">Injections</span><span class="dup" aria-hidden="true">Metal roof waterproofing</span><span class="dup" aria-hidden="true">Roof &amp; wall cladding</span><span class="dup" aria-hidden="true">Standing seam roofs</span></div></div>
 
 <div class="wrap creds" aria-label="Credentials">
-  <div><b>19+ years</b><span>In the UAE since 2007</span></div>
+  <div><b><span class="count" data-to="19">19</span>+ years</b><span>In the UAE since 2007</span></div>
   <div><b>ISO 9001</b><span>Quality management</span></div>
   <div><b>ISO 14001 · 45001</b><span>Environment, health &amp; safety</span></div>
   <div><b>ICV certified</b><span>In-Country Value programme</span></div>
 </div>
 <hr>
 
-<div class="wrap clients">
-  <span class="kicker">Trusted on projects for</span>
-  <!-- Names only, no logos. Confirm with the owner (and ideally each client) that they may be named publicly. -->
-  <ul>
-    <li>ENOC</li>
-    <li>Emaar</li>
-    <li>Eastern International</li>
-    <li class="ph">[more clients]</li>
-  </ul>
-  <p class="draft"><span class="ph">Draft: confirm we may name these clients publicly.</span></p>
+<div class="clients">
+  <div class="wrap"><span class="kicker">Trusted on projects for</span></div>
+  <!-- Client logos. Use only official logo files the client has approved for this use:
+       save them as img/clients/<slug>.svg (or .png) and they replace the name tiles automatically. -->
+  <div class="marquee" aria-label="Clients"><ul class="row"><li class="logo" data-logo="enoc"><span>ENOC</span></li><li class="logo" data-logo="emaar"><span>Emaar</span></li><li class="logo" data-logo="eastern-international"><span>Eastern International</span></li><li class="logo" aria-hidden="true" data-logo="enoc"><span>ENOC</span></li><li class="logo" aria-hidden="true" data-logo="emaar"><span>Emaar</span></li><li class="logo" aria-hidden="true" data-logo="eastern-international"><span>Eastern International</span></li><li class="logo" aria-hidden="true" data-logo="enoc"><span>ENOC</span></li><li class="logo" aria-hidden="true" data-logo="emaar"><span>Emaar</span></li><li class="logo" aria-hidden="true" data-logo="eastern-international"><span>Eastern International</span></li><li class="logo" aria-hidden="true" data-logo="enoc"><span>ENOC</span></li><li class="logo" aria-hidden="true" data-logo="emaar"><span>Emaar</span></li><li class="logo" aria-hidden="true" data-logo="eastern-international"><span>Eastern International</span></li></ul></div>
+  <div class="wrap"><p class="draft"><span class="ph">Draft: confirm we may name these clients, and get approved logo files. [more clients]</span></p></div>
 </div>
 <hr>
 
@@ -378,5 +471,61 @@
   </footer>
 </div>
 
+<a class="wa" id="wa" href="https://wa.me/971504511772" aria-label="WhatsApp us">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.4A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8a4 4 0 0 1-1.7-1.7l.8-1-1-2z"/></svg>
+  WhatsApp
+</a>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.getElementById('topbar'), prog = document.getElementById('progress'), wa = document.getElementById('wa');
+  function onScroll(){
+    var y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    bar.classList.toggle('scrolled', y > 10);
+    prog.style.setProperty('--p', h > 0 ? (y / h).toFixed(4) : 0);
+    wa.classList.toggle('show', y > innerHeight * .6);
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Scroll reveal, staggered within each group
+  var groups = ['.sec-head', '.creds > div', '.grid .card', '.steps li', '.band-grid > div', '.band li', '.who > div', '.docs > div', '.proj', '.contact > div', '.details'];
+  var els = [];
+  groups.forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(el, i){ el.classList.add('rv'); el.style.setProperty('--i', i % 9); els.push(el); });
+  });
+  if (reduce || !('IntersectionObserver' in window)) { els.forEach(function(el){ el.classList.add('in'); }); }
+  else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.12});
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  // Count up
+  document.querySelectorAll('.count').forEach(function(el){
+    var to = +el.dataset.to; if (reduce) return;
+    el.textContent = '0';
+    var run = function(){
+      var t0 = performance.now();
+      (function step(t){ var k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); })(t0);
+    };
+    if ('IntersectionObserver' in window){
+      var o = new IntersectionObserver(function(en){ if (en[0].isIntersecting){ run(); o.disconnect(); } }, {threshold:.6}); o.observe(el);
+    } else run();
+  });
+
+  // Swap name tiles for official logo files when they exist in img/clients/
+  document.querySelectorAll('.logo[data-logo]').forEach(function(li){
+    var slug = li.dataset.logo, name = li.textContent, exts = ['svg','png'];
+    (function tryNext(){
+      var ext = exts.shift(); if (!ext) return;
+      var img = new Image(); img.alt = li.hasAttribute('aria-hidden') ? '' : name;
+      img.onload = function(){ li.replaceChildren(img); }; img.onerror = tryNext;
+      img.src = 'img/clients/' + slug + '.' + ext;
+    })();
+  });
+})();
+</script>
 </body>
 </html>
