@@ -226,6 +226,10 @@
   .logo:hover{transform:translateY(-4px); border-color:var(--accent); box-shadow:0 14px 30px -20px rgba(0,0,0,.5);}
   .logo:hover span{color:var(--fg);} .logo:hover img{filter:none; opacity:1;}
   .clients .draft{margin:16px 0 0; font-size:.85rem;}
+  .marquee.drag{cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none;}
+  .marquee.drag.grabbing{cursor:grabbing;}
+  .marquee.drag .row{animation:none; will-change:transform;}
+  .marquee img{-webkit-user-drag:none; pointer-events:none;}
   @media (prefers-reduced-motion: reduce){ .marquee .row{flex-wrap:wrap; width:auto; padding:6px 22px;} .marquee li[aria-hidden]{display:none;} .marquee{-webkit-mask-image:none; mask-image:none;} }
 </style>
 </head>
@@ -515,6 +519,42 @@
     } else run();
   });
 
+  // Client strip: scrolls on its own; drag, swipe or scroll sideways to move it
+  (function(){
+    var m = document.querySelector('.marquee'), row = m && m.querySelector('.row');
+    if (!row || reduce || !window.requestAnimationFrame) return;
+    var items = row.children, set = 0, x = 0, speed = 0.045, vel = 0, hover = false, down = false, sx = 0, sxo = 0, lx = 0, lt = 0, last = performance.now();
+    function measure(){ set = items[7].offsetLeft - items[0].offsetLeft; }
+    function wrap(){ if (set) x = ((x % set) + set) % set - 2 * set; row.style.transform = 'translateX(' + x + 'px)'; }
+    m.classList.add('drag'); measure(); x = -1.5 * set; wrap();
+    addEventListener('resize', measure); addEventListener('load', measure);
+    m.addEventListener('mouseenter', function(){ hover = true; });
+    m.addEventListener('mouseleave', function(){ hover = false; });
+    m.addEventListener('pointerdown', function(e){
+      down = true; vel = 0; sx = lx = e.clientX; sxo = x; lt = performance.now();
+      m.classList.add('grabbing'); m.setPointerCapture(e.pointerId);
+    });
+    m.addEventListener('pointermove', function(e){
+      if (!down) return;
+      var t = performance.now(); vel = (e.clientX - lx) / Math.max(1, t - lt); lx = e.clientX; lt = t;
+      x = sxo + (e.clientX - sx); wrap();
+    });
+    function up(){ if (!down) return; down = false; m.classList.remove('grabbing'); }
+    m.addEventListener('pointerup', up); m.addEventListener('pointercancel', up);
+    m.addEventListener('wheel', function(e){
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault(); x -= e.deltaX; wrap();
+    }, {passive:false});
+    (function frame(t){
+      var dt = Math.min(50, t - last); last = t;
+      if (!down){
+        if (Math.abs(vel) > 0.01){ x += vel * dt; vel *= Math.pow(0.95, dt / 16); }
+        else if (!hover){ x += speed * dt; }
+        wrap();
+      }
+      requestAnimationFrame(frame);
+    })(last);
+  })();
 })();
 </script>
 </body>
